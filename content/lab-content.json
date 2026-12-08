@@ -1,0 +1,1533 @@
+{
+ "industries": [
+  {
+   "id": "mf",
+   "title": "Manufacturing",
+   "summary": "Plants and supply chain: machine sensors and failures, predictive maintenance, supplier delays, technician notes and governed supplier data.",
+   "business": [
+    "Plant operations",
+    "Supply chain",
+    "Every business"
+   ],
+   "accent": "#F2A33A",
+   "codePrefix": "MF-",
+   "tracks": {
+    "re": "Reliability Engineer",
+    "sc": "Supply Chain Analyst",
+    "da": "Data Analyst",
+    "ai": "AI Builder",
+    "gov": "Governance"
+   },
+   "install": {
+    "steps": [
+     {
+      "name": "Manufacturing: plants, machines, sensors, suppliers, orders",
+      "script": "generate/01_tables.sql"
+     },
+     {
+      "name": "Manufacturing: technician notes written by AI",
+      "script": "generate/02_ai_text.sql"
+     },
+     {
+      "name": "Manufacturing: inspection report PDFs",
+      "script": "generate/03_assets.sql"
+     },
+     {
+      "name": "Manufacturing: attendee access",
+      "script": "generate/04_serve.sql"
+     }
+    ],
+    "demo": "generate/05_demo.sql",
+    "minutes": 1.2,
+    "aiCalls": 400,
+    "credits": null,
+    "measuredOn": "demo810, 2026-12-07, AIHOL_WH: tables 18 s, AI technician notes 27 s, inspection PDFs 18 s, grants 4 s"
+   },
+   "architecture": {
+    "lanes": [
+     {
+      "lane": "Sources",
+      "icon": "Download",
+      "summary": "Generated at install, never shipped as files",
+      "items": [
+       {
+        "name": "Machines and sensors",
+        "detail": "300 machines, 54,000 daily readings, failures",
+        "modules": [
+         "MF-C0",
+         "MF-RE1"
+        ]
+       },
+       {
+        "name": "Suppliers and orders",
+        "detail": "40 suppliers, 600 parts, 30,000 purchase orders",
+        "modules": [
+         "MF-C0",
+         "MF-SC1"
+        ]
+       },
+       {
+        "name": "Notes and inspections",
+        "detail": "AI-written technician notes, inspection report PDFs",
+        "modules": [
+         "MF-DA1",
+         "MF-AI1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Understand",
+      "icon": "Sparkles",
+      "summary": "AI SQL on text and documents",
+      "items": [
+       {
+        "name": "Note insights",
+        "detail": "issue and early warning per technician note",
+        "modules": [
+         "MF-DA1"
+        ]
+       },
+       {
+        "name": "Inspection fields",
+        "detail": "machine, rating and vibration read from PDFs",
+        "modules": [
+         "MF-AI1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Serve",
+      "icon": "BarChart3",
+      "summary": "One definition of late",
+      "items": [
+       {
+        "name": "Supply chain semantic view",
+        "detail": "late rate, on-time rate and spend by supplier",
+        "modules": [
+         "MF-SC1"
+        ]
+       },
+       {
+        "name": "Failure risk",
+        "detail": "a model scores which machines fail next week",
+        "modules": [
+         "MF-RE1"
+        ]
+       }
+      ]
+     },
+     {
+      "lane": "Act",
+      "icon": "Bot",
+      "summary": "Answers for plant and procurement teams",
+      "items": [
+       {
+        "name": "Plant assistant agent",
+        "detail": "supplier questions and machine checks in plain English",
+        "modules": [
+         "MF-AI1"
+        ]
+       }
+      ]
+     }
+    ],
+    "governance": {
+     "name": "Supplier data protected by role",
+     "icon": "ShieldCheck",
+     "detail": "contacts and contract values masked, NDA suppliers hidden",
+     "modules": [
+      "MF-GOV1"
+     ]
+    },
+    "intro": "Machines, sensors, failures, suppliers and purchase orders are generated in the account at install, then every persona works from one governed copy: reliability, supply chain, analysts, AI builders and governance.",
+    "points": [
+     {
+      "title": "One record of the machine",
+      "body": "Sensor readings, failures, work orders, technician notes and inspection reports all join on the machine ID, so reliability and maintenance see the same asset."
+     },
+     {
+      "title": "Predict the breakdown, plan the stop",
+      "body": "A model trained in SQL spots the vibration and temperature drift a week before a failure, while a stop can still be planned."
+     },
+     {
+      "title": "Unstructured data is just more data",
+      "body": "Technician notes and inspection PDFs sit beside the tables and are read with AI SQL, not exported to another tool."
+     },
+     {
+      "title": "The semantic view is the shared language",
+      "body": "Late deliveries and on-time rate are defined once and reused by Analyst, agents and dashboards."
+     },
+     {
+      "title": "Commercial data is protected where it lives",
+      "body": "Contract values and supplier contacts are masked by role, and NDA suppliers are hidden, on the same table everyone queries."
+     }
+    ]
+   },
+   "platform": {
+    "overview": {
+     "title": "Snowflake AI Data Cloud",
+     "note": "One governed platform: data, compute and AI together",
+     "intro": "The same platform sits under every industry. Data lands once in open storage, elastic compute and AI work on that one copy, and Horizon governance follows the data into every answer.",
+     "layers": [
+      {
+       "id": "experience",
+       "title": "Experience",
+       "note": "Where people and agents use it",
+       "items": [
+        {
+         "name": "Agents",
+         "detail": "answer questions and take actions with governed tools"
+        },
+        {
+         "name": "Snowflake CoWork",
+         "detail": "chat, dashboards and automations for business users"
+        },
+        {
+         "name": "Apps",
+         "detail": "Streamlit and App Runtime, next to the data"
+        },
+        {
+         "name": "Snowsight and Cortex Code",
+         "detail": "SQL, notebooks and an AI coding assistant"
+        }
+       ]
+      },
+      {
+       "id": "intelligence",
+       "title": "Intelligence",
+       "note": "Business meaning and AI on the same data",
+       "items": [
+        {
+         "name": "Semantic views",
+         "detail": "one set of business definitions for people and AI"
+        },
+        {
+         "name": "Cortex AI SQL",
+         "detail": "read text, images and PDFs in plain SQL"
+        },
+        {
+         "name": "Cortex Search",
+         "detail": "find the right document or note"
+        },
+        {
+         "name": "ML and Model Registry",
+         "detail": "train, register and monitor models"
+        }
+       ]
+      },
+      {
+       "id": "compute",
+       "title": "Compute",
+       "note": "Elastic engines, one copy of the data",
+       "items": [
+        {
+         "name": "Virtual warehouses",
+         "detail": "SQL that scales up and down on demand"
+        },
+        {
+         "name": "Container compute",
+         "detail": "notebooks, ML jobs and app services"
+        },
+        {
+         "name": "Spark on Snowflake",
+         "detail": "PySpark code without a separate cluster"
+        },
+        {
+         "name": "Pipelines",
+         "detail": "dbt, dynamic tables and tasks"
+        }
+       ]
+      },
+      {
+       "id": "storage",
+       "title": "Storage",
+       "note": "Open table format, no lock-in",
+       "items": [
+        {
+         "name": "Open Iceberg tables",
+         "detail": "readable by other engines"
+        },
+        {
+         "name": "Data products",
+         "detail": "curated, documented and owned"
+        },
+        {
+         "name": "Unstructured files",
+         "detail": "documents, images and audio in stages"
+        },
+        {
+         "name": "Snowflake Postgres",
+         "detail": "operational data kept current as Iceberg"
+        }
+       ]
+      }
+     ],
+     "horizon": {
+      "title": "Snowflake Horizon Catalog",
+      "note": "Governance applied once, enforced in every layer above, including AI answers",
+      "items": [
+       {
+        "name": "Access",
+        "detail": "roles decide who sees what"
+       },
+       {
+        "name": "Protect",
+        "detail": "masking, row access and tags on sensitive data"
+       },
+       {
+        "name": "Trust",
+        "detail": "lineage, access history and AI traces"
+       },
+       {
+        "name": "Share",
+        "detail": "governed sharing without copying"
+       }
+      ]
+     }
+    },
+    "users": [
+     {
+      "name": "Reliability engineers",
+      "detail": "machines about to fail"
+     },
+     {
+      "name": "Supply chain analysts",
+      "detail": "late suppliers and spend"
+     },
+     {
+      "name": "Plant analysts",
+      "detail": "what technicians found"
+     },
+     {
+      "name": "Governance",
+      "detail": "supplier commercial data"
+     }
+    ],
+    "sources": [
+     {
+      "name": "Machines and sensors",
+      "detail": "vibration, temperature, failures",
+      "modules": [
+       "MF-C0",
+       "MF-RE1"
+      ]
+     },
+     {
+      "name": "Suppliers and orders",
+      "detail": "purchase orders and deliveries",
+      "modules": [
+       "MF-C0",
+       "MF-SC1"
+      ]
+     },
+     {
+      "name": "Notes and inspections",
+      "detail": "technician notes and inspection PDFs",
+      "modules": [
+       "MF-DA1",
+       "MF-AI1"
+      ]
+     }
+    ],
+    "layers": {
+     "experience": [
+      {
+       "name": "Plant assistant agent",
+       "detail": "answers about machines and inspections",
+       "modules": [
+        "MF-AI1"
+       ]
+      },
+      {
+       "name": "Snowsight and Cortex Code",
+       "detail": "SQL and notebooks",
+       "modules": [
+        "MF-C0",
+        "MF-RE1"
+       ]
+      }
+     ],
+     "intelligence": [
+      {
+       "name": "Supply chain semantic view",
+       "detail": "on-time rate and spend by supplier",
+       "modules": [
+        "MF-SC1"
+       ]
+      },
+      {
+       "name": "Cortex AI SQL",
+       "detail": "issues from notes; fields from inspection PDFs",
+       "modules": [
+        "MF-DA1",
+        "MF-AI1"
+       ]
+      },
+      {
+       "name": "Failure model",
+       "detail": "machines likely to break down",
+       "modules": [
+        "MF-RE1"
+       ]
+      }
+     ],
+     "compute": [
+      {
+       "name": "Virtual warehouses",
+       "detail": "AIHOL_WH for SQL and AI functions",
+       "modules": [
+        "MF-DA1"
+       ]
+      },
+      {
+       "name": "Notebook compute",
+       "detail": "Python feature engineering and training",
+       "modules": [
+        "MF-RE1"
+       ]
+      }
+     ],
+     "storage": [
+      {
+       "name": "Plant tables",
+       "detail": "plants, lines, machines, sensors, work orders",
+       "modules": [
+        "MF-C0"
+       ]
+      },
+      {
+       "name": "Inspection PDFs",
+       "detail": "reports in a stage",
+       "modules": [
+        "MF-AI1"
+       ]
+      },
+      {
+       "name": "Analytics outputs",
+       "detail": "note insights and inspection fields",
+       "modules": [
+        "MF-DA1",
+        "MF-AI1"
+       ]
+      }
+     ]
+    },
+    "governance": [
+     {
+      "name": "Mask supplier contacts",
+      "detail": "contact name, email and phone by role",
+      "modules": [
+       "MF-GOV1"
+      ]
+     },
+     {
+      "name": "Protect commercial terms",
+      "detail": "prices seen only by those who need them",
+      "modules": [
+       "MF-GOV1"
+      ]
+     }
+    ],
+    "ecosystem": [
+     {
+      "name": "BI and AI tools",
+      "detail": "connect with the same roles and policies"
+     },
+     {
+      "name": "Other engines",
+      "detail": "Spark, Trino and others read the same tables"
+     },
+     {
+      "name": "Suppliers and customers",
+      "detail": "governed sharing without copying"
+     }
+    ]
+   },
+   "pathways": {
+    "Reliability Engineer": {
+     "blurb": "Find the machines that will break down next week from their vibration and temperature drift, so the fix happens in a planned stop.",
+     "modules": [
+      "MF-C0",
+      "MF-RE1"
+     ]
+    },
+    "Supply Chain Analyst": {
+     "blurb": "Define late deliveries once and find the suppliers that are getting worse, before a line waits for a spare.",
+     "modules": [
+      "MF-C0",
+      "MF-SC1"
+     ]
+    },
+    "Data Analyst": {
+     "blurb": "Turn technician notes into ranked faults with AI SQL, and see which planned services caught a problem early.",
+     "modules": [
+      "MF-C0",
+      "MF-DA1"
+     ]
+    },
+    "AI Builder": {
+     "blurb": "Build a plant assistant that answers supplier questions and reads inspection reports, on the same governed data.",
+     "modules": [
+      "MF-C0",
+      "MF-SC1",
+      "MF-AI1"
+     ]
+    },
+    "Governance": {
+     "blurb": "Let analysts study suppliers without seeing contract values or contacts, and keep NDA suppliers out of sight.",
+     "modules": [
+      "MF-C0",
+      "MF-GOV1"
+     ]
+    }
+   },
+   "useCases": [
+    "mf-planned-not-broken",
+    "mf-late-suppliers",
+    "mf-plant-assistant"
+   ],
+   "ui": {
+    "appTitle": "Manufacturing Lab Companion",
+    "eyebrow": "Hands-on lab · Manufacturing",
+    "welcome": {
+     "headline": "What if every machine and supplier could answer back?",
+     "intro": [
+      "In the next few hours you'll build what usually takes a team weeks: early warning on failing machines, a clear picture of late suppliers and technician notes that explain themselves.",
+      "Everything runs in your own Snowflake account on synthetic plant and supply chain data, generated at install, so experiment freely."
+     ],
+     "demoLabel": ""
+    },
+    "benefits": [
+     {
+      "icon": "Workflow",
+      "title": "Catch failures early",
+      "text": "Train a model on sensor history that ranks the machines most likely to fail before they stop the line."
+     },
+     {
+      "icon": "Sparkles",
+      "title": "Let AI read the notes",
+      "text": "Technician notes become ranked faults with AI SQL."
+     },
+     {
+      "icon": "Bot",
+      "title": "Put agents to work",
+      "text": "Build a plant assistant that answers supplier questions and reads inspection reports."
+     },
+     {
+      "icon": "ShieldCheck",
+      "title": "Stay in control",
+      "text": "Contract values and contacts are masked by role, and NDA suppliers are kept out of sight."
+     }
+    ],
+    "productCards": {
+     "intro": "Every pattern carries over to the others, and to your own.",
+     "cards": [
+      {
+       "name": "Reliability Engineer",
+       "modules": "MF-RE1",
+       "label": "What you'll do:",
+       "text": "Find the machines that will break down next week from their vibration and temperature drift, so the fix happens in a planned stop."
+      },
+      {
+       "name": "Supply Chain Analyst",
+       "modules": "MF-SC1",
+       "label": "What you'll do:",
+       "text": "Define late deliveries once and find the suppliers that are getting worse, before a line waits for a spare."
+      },
+      {
+       "name": "Data Analyst",
+       "modules": "MF-DA1",
+       "label": "What you'll do:",
+       "text": "Turn technician notes into ranked faults with AI SQL, and see which planned services caught a problem early."
+      },
+      {
+       "name": "AI Builder",
+       "modules": "MF-SC1, MF-AI1",
+       "label": "What you'll do:",
+       "text": "Build a plant assistant that answers supplier questions and reads inspection reports, on the same governed data."
+      },
+      {
+       "name": "Governance",
+       "modules": "MF-GOV1",
+       "label": "What you'll do:",
+       "text": "Let analysts study suppliers without seeing contract values or contacts, and keep NDA suppliers out of sight."
+      }
+     ]
+    },
+    "howItWorks": [
+     "Start with MF-C0 to tour the data.",
+     "Pick the pathway that matches your role. Each module stands alone.",
+     "Paste the prompts, then press Check my work to confirm it worked."
+    ],
+    "noteLabel": "In your plant",
+    "pathwayIntro": "Start with MF-C0, then follow your pathway.",
+    "features": {
+     "dataMap": true,
+     "architecture": true,
+     "executiveDemo": true,
+     "regulations": false
+    },
+    "dataMap": {
+     "products": [
+      {
+       "id": "manufacturing",
+       "name": "Manufacturing",
+       "business": "Every business",
+       "schema": "AIHOL.MANUFACTURING",
+       "summary": "12 tables generated in your account at install. All synthetic.",
+       "tables": [
+        {
+         "name": "MF_PLANTS",
+         "grain": "one row per plant",
+         "rows": 6
+        },
+        {
+         "name": "MF_LINES",
+         "grain": "one row per production line",
+         "rows": 24
+        },
+        {
+         "name": "MF_MACHINES",
+         "grain": "one row per machine",
+         "rows": 300
+        },
+        {
+         "name": "MF_SENSOR_READINGS",
+         "grain": "one row per machine per day",
+         "rows": 54000
+        },
+        {
+         "name": "MF_FAILURES",
+         "grain": "one row per unplanned failure",
+         "rows": 83
+        },
+        {
+         "name": "MF_TECHNICIANS",
+         "grain": "one row per maintenance technician",
+         "rows": 60
+        },
+        {
+         "name": "MF_SUPPLIERS",
+         "grain": "one row per supplier",
+         "rows": 40
+        },
+        {
+         "name": "MF_PARTS",
+         "grain": "one row per part",
+         "rows": 600
+        },
+        {
+         "name": "MF_PURCHASE_ORDERS",
+         "grain": "one row per purchase order",
+         "rows": 30000
+        },
+        {
+         "name": "MF_WORK_ORDERS",
+         "grain": "one row per maintenance work order",
+         "rows": 983
+        },
+        {
+         "name": "MF_TECHNICIAN_NOTES",
+         "grain": "one row per technician note (AI written)",
+         "rows": 400
+        },
+        {
+         "name": "MF_INSPECTIONS",
+         "grain": "one PDF inspection report per machine",
+         "rows": 100
+        }
+       ],
+       "modules": [
+        "MF-C0"
+       ],
+       "alsoWorksFor": ""
+      }
+     ],
+     "joinKeys": []
+    }
+   },
+   "demo": {
+    "title": "Manufacturing on one governed data platform",
+    "description": "A click-through tour of what the lab builds, ready made: machines about to fail, the suppliers going late and the breakdown patterns locked in technician notes.",
+    "leader": {
+     "headline": "See the finished manufacturing data products in 10 minutes, no hands-on needed",
+     "text": "A click-through tour of unplanned failures, sensor drift and supplier reliability. It runs on its own copy of the results, so you can't break anything, and every stop links to the lab module that builds it."
+    },
+    "stops": [
+     {
+      "id": "headline",
+      "title": "The cost of one platform not talking to another",
+      "story": [
+       "Eighty-three unplanned machine stops in six months, each one a manual hunt for parts, a repair crew and a production hole.",
+       "Across six plants those stops consumed 1,610 hours of line time and over £6 million in lost output.",
+       "The sensor data, the supplier records and the technician notes all existed. None of them spoke to each other."
+      ],
+      "sql": "SELECT FAILURES_6M, DOWNTIME_HOURS, LOST_REVENUE_GBP, PART_LATE_RATE FROM AIHOL_DEMO.MF.DEMO_HEADLINE",
+      "view": {
+       "type": "kpi",
+       "metrics": [
+        {
+         "column": "FAILURES_6M",
+         "label": "Unplanned failures, last 6 months",
+         "format": "number"
+        },
+        {
+         "column": "DOWNTIME_HOURS",
+         "label": "Line hours lost",
+         "format": "number"
+        },
+        {
+         "column": "LOST_REVENUE_GBP",
+         "label": "Lost output",
+         "format": "gbp"
+        },
+        {
+         "column": "PART_LATE_RATE",
+         "label": "Parts arriving late",
+         "format": "percent"
+        }
+       ]
+      },
+      "took": [
+       "MF-C0"
+      ],
+      "outcome": "Every team starts the morning from the same set of numbers, not a debate about whose spreadsheet is right."
+     },
+     {
+      "id": "machine-age",
+      "title": "The highest-return maintenance decision costs nothing",
+      "story": [
+       "Legacy machines installed before 2015 broke down at 40%, three times the 13% rate of newer equipment.",
+       "That gap was always in the data. No one could act on it because age records, sensor readings and failure logs lived in separate systems."
+      ],
+      "sql": "SELECT VINTAGE, FAILURE_RATE FROM AIHOL_DEMO.MF.DEMO_MACHINE_AGE ORDER BY FAILURE_RATE DESC",
+      "view": {
+       "type": "bar",
+       "x": "VINTAGE",
+       "y": "FAILURE_RATE",
+       "label": "Share of machines that failed in the last 6 months",
+       "format": "percent"
+      },
+      "took": [
+       "MF-RE1"
+      ],
+      "outcome": "Maintenance budget goes to the machines most likely to stop the line, not the ones that were serviced last."
+     },
+     {
+      "id": "sensor-drift",
+      "title": "The breakdown arrives fourteen days early in the data",
+      "story": [
+       "Vibration climbs from about 3 mm/s to over 5 mm/s in the two weeks before a machine fails.",
+       "A classification model trained on that drift scores every machine each morning and flags which ones to inspect before the shift starts."
+      ],
+      "sql": "SELECT MONTH, READING_TYPE, AVG_VIBRATION FROM AIHOL_DEMO.MF.DEMO_SENSOR_DRIFT ORDER BY MONTH, READING_TYPE",
+      "view": {
+       "type": "line",
+       "x": "MONTH",
+       "y": "AVG_VIBRATION",
+       "series": "READING_TYPE",
+       "label": "Monthly average vibration (mm/s)",
+       "format": "number"
+      },
+      "took": [
+       "MF-RE1"
+      ],
+      "outcome": "A planned stop that costs a few hours of downtime replaces a breakdown that costs up to £6,500 an hour in lost output."
+     },
+     {
+      "id": "fault-mix",
+      "title": "AI reads 400 technician notes so the analyst does not have to",
+      "story": [
+       "Belt misalignment and overheating cause half of all breakdowns, but that pattern was locked in handwritten maintenance notes.",
+       "One AI SQL query classifies every note by fault type and flags which planned services caught a problem early.",
+       "Maintenance schedules can now be built on what actually breaks, not on gut feel."
+      ],
+      "sql": "SELECT FAILURE_MODE, FAILURES FROM AIHOL_DEMO.MF.DEMO_FAULT_MIX ORDER BY FAILURES DESC",
+      "view": {
+       "type": "bar",
+       "x": "FAILURE_MODE",
+       "y": "FAILURES",
+       "label": "Unplanned breakdowns by fault type, last 6 months"
+      },
+      "took": [
+       "MF-DA1"
+      ],
+      "outcome": "Recurring fault patterns, spotted by AI across 400 notes, tell the reliability team where to focus preventive work."
+     },
+     {
+      "id": "late-by-ship",
+      "title": "One rule explains a third of all late parts",
+      "story": [
+       "Parts shipped by sea arrive late 33% of the time, against 8–9% by road.",
+       "That difference was always in the purchase order data, but no single team owned the question until it was defined once in a semantic view."
+      ],
+      "sql": "SELECT SHIP_MODE, LATE_RATE FROM AIHOL_DEMO.MF.DEMO_LATE_BY_SHIP ORDER BY LATE_RATE DESC",
+      "view": {
+       "type": "bar",
+       "x": "SHIP_MODE",
+       "y": "LATE_RATE",
+       "label": "Share of delivered orders that arrived late",
+       "format": "percent"
+      },
+      "took": [
+       "MF-SC1"
+      ],
+      "outcome": "Procurement knows exactly which orders to watch and which buffer stock to hold, from a single consistent measure."
+     },
+     {
+      "id": "supplier-collapse",
+      "title": "Three suppliers went from normal to broken in August",
+      "story": [
+       "Three suppliers ran at a normal 17% late rate until August 2026, then jumped to 69%.",
+       "One definition of late, inside a semantic view, makes that spike visible in a single query.",
+       "An agent can alert procurement the week a supplier starts to slip, not the week a line stops."
+      ],
+      "sql": "SELECT ORDER_MONTH, SUPPLIER_GROUP, LATE_RATE FROM AIHOL_DEMO.MF.DEMO_SUPPLIER_COLLAPSE ORDER BY ORDER_MONTH, SUPPLIER_GROUP",
+      "view": {
+       "type": "line",
+       "x": "ORDER_MONTH",
+       "y": "LATE_RATE",
+       "series": "SUPPLIER_GROUP",
+       "label": "Monthly late-delivery rate by supplier group",
+       "format": "percent"
+      },
+      "took": [
+       "MF-SC1"
+      ],
+      "outcome": "The procurement team sees supplier deterioration as it starts, not after a line has already stopped for want of a part."
+     },
+     {
+      "id": "repair-impact",
+      "title": "Every plant, ranked by what downtime actually cost",
+      "story": [
+       "Repair bills are a fraction of lost output: Brindle Cross spent £138k on repairs and lost £1.35m in production.",
+       "That ratio is consistent across all six plants and makes the business case for predictive maintenance self-evident."
+      ],
+      "sql": "SELECT PLANT_NAME, REGION, FAILURES, DOWNTIME_HOURS, LOST_REVENUE_GBP, REPAIR_COST_GBP FROM AIHOL_DEMO.MF.DEMO_LOST_BY_PLANT ORDER BY LOST_REVENUE_GBP DESC",
+      "view": {
+       "type": "table",
+       "columns": [
+        {
+         "column": "PLANT_NAME",
+         "label": "Plant"
+        },
+        {
+         "column": "REGION",
+         "label": "Region"
+        },
+        {
+         "column": "FAILURES",
+         "label": "Failures",
+         "format": "number"
+        },
+        {
+         "column": "DOWNTIME_HOURS",
+         "label": "Downtime (hrs)",
+         "format": "number"
+        },
+        {
+         "column": "LOST_REVENUE_GBP",
+         "label": "Lost output",
+         "format": "gbp"
+        },
+        {
+         "column": "REPAIR_COST_GBP",
+         "label": "Repair cost",
+         "format": "gbp"
+        }
+       ]
+      },
+      "took": [
+       "MF-C0",
+       "MF-RE1"
+      ],
+      "outcome": "The board sees one number per plant, grounded in the same sensor, failure and production data the engineers use every day."
+     }
+    ]
+   }
+  }
+ ],
+ "modules": [
+  {
+   "code": "MF-C0",
+   "title": "Tour the manufacturing data estate",
+   "persona": "Everyone",
+   "minutes": 10,
+   "prerequisites": "None. The manufacturing data is generated in this account at install (`AIHOL.MANUFACTURING`)",
+   "optional": "",
+   "question": "What does a manufacturer know about its machines, suppliers and maintenance, and where does it live?",
+   "build": [
+    "A one-page picture of the plant data: plants, lines, machines, sensors, failures, work orders, suppliers and purchase orders",
+    "What breakdowns cost each plant in downtime and lost revenue"
+   ],
+   "steps": [
+    {
+     "title": "Open Cortex Code",
+     "body": "1. At the top left of Snowsight, switch the toggle from **Home** to **CoCo**.\n2. Press **New session**.\n3. Paste each prompt in this module into the **How can I help?** box, and **Allow** the queries.",
+     "where": "the **CoCo** tab, **New session**",
+     "prompt": "",
+     "sql": "",
+     "expect": "the Cortex Code screen with a **How can I help?** box",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See what the plants hold",
+     "body": "**Tip:** every technician and supplier contact is synthetic, generated at install. The emails use reserved example domains and the phone numbers are reserved for drama, so none belongs to a real person. Company names are invented.",
+     "where": "",
+     "prompt": "Describe the manufacturing data in AIHOL.MANUFACTURING: MF_PLANTS, MF_LINES, MF_MACHINES, MF_SENSOR_READINGS, MF_FAILURES, MF_WORK_ORDERS, MF_TECHNICIANS, MF_TECHNICIAN_NOTES, MF_SUPPLIERS, MF_PARTS and MF_PURCHASE_ORDERS, plus the inspection report PDFs on stage @AIHOL.MANUFACTURING.MF_INSPECTIONS. Give row counts, the key columns and how the tables join. Don't ask which database to use.",
+     "sql": "",
+     "expect": "6 plants, 24 lines, 300 machines, 54,000 daily sensor readings, 83 failures, 983 work orders, 400 technician notes, 40 suppliers, 600 parts, 30,000 purchase orders and 100 inspection reports",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "See what breakdowns cost",
+     "body": "**Tip:** lost output costs far more than the repairs: about £6.4 million against £0.8 million across all plants.",
+     "where": "",
+     "prompt": "Using AIHOL.MANUFACTURING.MF_FAILURES joined to MF_MACHINES, MF_LINES (on LINE_ID) and MF_PLANTS (on PLANT_ID), show per plant the number of failures, total DOWNTIME_HOURS, lost revenue in pounds (DOWNTIME_HOURS times the line's HOURLY_REVENUE_GBP) and total REPAIR_COST_GBP. Sort by lost revenue, highest first.",
+     "sql": "",
+     "expect": "one row per plant; Brindle Cross lost the most, about £1.35 million from 296 hours of downtime",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "core",
+   "industry": "mf",
+   "sqlPath": "industries/mf/core/C0_tour.sql",
+   "sql": "-- MF-C0 answer key: the manufacturing data estate in one look\nSELECT 'MF_PLANTS' AS TABLE_NAME, COUNT(*) AS ROWS_ FROM AIHOL.MANUFACTURING.MF_PLANTS\nUNION ALL SELECT 'MF_LINES', COUNT(*) FROM AIHOL.MANUFACTURING.MF_LINES\nUNION ALL SELECT 'MF_MACHINES', COUNT(*) FROM AIHOL.MANUFACTURING.MF_MACHINES\nUNION ALL SELECT 'MF_SENSOR_READINGS', COUNT(*) FROM AIHOL.MANUFACTURING.MF_SENSOR_READINGS\nUNION ALL SELECT 'MF_FAILURES', COUNT(*) FROM AIHOL.MANUFACTURING.MF_FAILURES\nUNION ALL SELECT 'MF_WORK_ORDERS', COUNT(*) FROM AIHOL.MANUFACTURING.MF_WORK_ORDERS\nUNION ALL SELECT 'MF_TECHNICIANS', COUNT(*) FROM AIHOL.MANUFACTURING.MF_TECHNICIANS\nUNION ALL SELECT 'MF_TECHNICIAN_NOTES', COUNT(*) FROM AIHOL.MANUFACTURING.MF_TECHNICIAN_NOTES\nUNION ALL SELECT 'MF_SUPPLIERS', COUNT(*) FROM AIHOL.MANUFACTURING.MF_SUPPLIERS\nUNION ALL SELECT 'MF_PARTS', COUNT(*) FROM AIHOL.MANUFACTURING.MF_PARTS\nUNION ALL SELECT 'MF_PURCHASE_ORDERS', COUNT(*) FROM AIHOL.MANUFACTURING.MF_PURCHASE_ORDERS;\n\n-- What breakdowns cost: downtime hours and lost revenue by plant\nSELECT p.PLANT_NAME, COUNT(*) AS FAILURES, SUM(f.DOWNTIME_HOURS) AS DOWNTIME_HOURS,\n       SUM(f.DOWNTIME_HOURS * l.HOURLY_REVENUE_GBP) AS LOST_REVENUE_GBP, SUM(f.REPAIR_COST_GBP) AS REPAIR_COST_GBP\n  FROM AIHOL.MANUFACTURING.MF_FAILURES f\n  JOIN AIHOL.MANUFACTURING.MF_MACHINES m USING (MACHINE_ID)\n  JOIN AIHOL.MANUFACTURING.MF_LINES l ON l.LINE_ID = m.LINE_ID\n  JOIN AIHOL.MANUFACTURING.MF_PLANTS p ON p.PLANT_ID = l.PLANT_ID\n GROUP BY 1 ORDER BY LOST_REVENUE_GBP DESC;\n"
+  },
+  {
+   "code": "MF-RE1",
+   "title": "Find the machines about to fail",
+   "persona": "Reliability Engineer",
+   "minutes": 35,
+   "prerequisites": "MF-C0",
+   "optional": "",
+   "question": "Which machines will break down in the next week, so maintenance can fix them in a planned stop instead of losing a shift?",
+   "build": [
+    "Table `ML.MF_MACHINE_DAY_FEATURES`: each machine's last 7 days of vibration and temperature, how far they have drifted, and whether it then failed",
+    "Classification model `ML.MF_FAILURE_MODEL`, trained in SQL",
+    "Table `ML.MF_FAILURE_RISK`: a failure probability for every machine on 30 November 2026"
+   ],
+   "steps": [
+    {
+     "title": "Build the features",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ML.MF_MACHINE_DAY_FEATURES with one row per MACHINE_ID and READING_DATE from AIHOL.MANUFACTURING.MF_SENSOR_READINGS, from 3 July 2026 onwards. Columns: MACHINE_TYPE and CRITICALITY from MF_MACHINES, AGE_YEARS (2026 minus INSTALLED_YEAR), VIB_7D and TEMP_7D (averages over the reading day and the 6 before), VIB_DRIFT and TEMP_DRIFT (the 7-day average minus the 30-day average), and FAILS_NEXT_7D = TRUE when MF_FAILURES has a failure for that machine on the reading day or within the 7 days after. Don't ask which source to use.",
+     "sql": "",
+     "expect": "45,300 machine-days, 644 of them in the week before a failure",
+     "checkId": "mf_re1_features",
+     "pasteInto": ""
+    },
+    {
+     "title": "Train the model",
+     "body": "**Tip:** the pattern is built into the generated data: in the 14 days before a failure, vibration climbs from about 3 to 7.5 mm/s and temperature from 63 to 77 °C.\n**Tip:** machines installed in 2014 or earlier fail far more often: 40% of them failed in six months, against 13% of newer machines.",
+     "where": "",
+     "prompt": "Train a Snowflake ML classification model AIHOL.ML.MF_FAILURE_MODEL on the rows of AIHOL.ML.MF_MACHINE_DAY_FEATURES before 1 November 2026, with target FAILS_NEXT_7D and features MACHINE_TYPE, CRITICALITY, AGE_YEARS, VIB_7D, TEMP_7D, VIB_DRIFT and TEMP_DRIFT. Then show its evaluation metrics and feature importance.",
+     "sql": "",
+     "expect": "the model trained with an AUC of about 0.998; temperature and vibration rank highest, then machine age",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Score every machine today",
+     "body": "**Important:** these machines have not failed yet. A planned stop this week costs a few hours; a breakdown on a line costs up to £6,500 an hour in lost output.",
+     "where": "",
+     "prompt": "Create AIHOL.ML.MF_FAILURE_RISK with MACHINE_ID, MACHINE_TYPE, CRITICALITY, AGE_YEARS, VIB_7D, VIB_DRIFT and FAILURE_PROBABILITY (the probability of TRUE) from AIHOL.ML.MF_FAILURE_MODEL for every machine's row on 30 November 2026 in MF_MACHINE_DAY_FEATURES. Then show the 10 machines most likely to fail.",
+     "sql": "",
+     "expect": "a score for all 300 machines; 5 are above 0.5 (MC0231, MC0052, MC0188, MC0171 and MC0009), each with vibration drifting up by 1.5 mm/s or more",
+     "checkId": "mf_re1_scored",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "mf",
+   "track": "Reliability Engineer",
+   "sqlPath": "industries/mf/modules/mf-re1_predict_failures/mf-re1.sql",
+   "sql": "-- MF-RE1 answer key: which machines will fail in the next 7 days (FAILS_NEXT_7D: a failure on the reading day or the 7 after)?\n-- Features per machine per day: 7-day averages and how far they have drifted from the 30-day level\nCREATE OR REPLACE TABLE AIHOL.ML.MF_MACHINE_DAY_FEATURES AS\nWITH r AS (\n    SELECT s.MACHINE_ID, s.READING_DATE,\n           AVG(s.VIBRATION_MM_S) OVER (PARTITION BY s.MACHINE_ID ORDER BY s.READING_DATE ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS VIB_7D,\n           AVG(s.VIBRATION_MM_S) OVER (PARTITION BY s.MACHINE_ID ORDER BY s.READING_DATE ROWS BETWEEN 29 PRECEDING AND CURRENT ROW) AS VIB_30D,\n           AVG(s.TEMPERATURE_C) OVER (PARTITION BY s.MACHINE_ID ORDER BY s.READING_DATE ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS TEMP_7D,\n           AVG(s.TEMPERATURE_C) OVER (PARTITION BY s.MACHINE_ID ORDER BY s.READING_DATE ROWS BETWEEN 29 PRECEDING AND CURRENT ROW) AS TEMP_30D\n      FROM AIHOL.MANUFACTURING.MF_SENSOR_READINGS s\n)\nSELECT r.MACHINE_ID, r.READING_DATE, m.MACHINE_TYPE, m.CRITICALITY, 2026 - m.INSTALLED_YEAR AS AGE_YEARS,\n       r.VIB_7D, r.TEMP_7D,\n       r.VIB_7D - r.VIB_30D AS VIB_DRIFT, r.TEMP_7D - r.TEMP_30D AS TEMP_DRIFT,\n       COALESCE(f.FAILED_AT::DATE >= r.READING_DATE AND f.FAILED_AT::DATE <= DATEADD(day, 7, r.READING_DATE), FALSE) AS FAILS_NEXT_7D\n  FROM r JOIN AIHOL.MANUFACTURING.MF_MACHINES m USING (MACHINE_ID)\n  LEFT JOIN AIHOL.MANUFACTURING.MF_FAILURES f ON f.MACHINE_ID = r.MACHINE_ID   -- at most one failure per machine\n WHERE r.READING_DATE >= '2026-07-03';   -- a full 30 days of history behind every row\n\nSELECT COUNT(*) AS ROWS_, COUNT_IF(FAILS_NEXT_7D) AS POSITIVE_ROWS FROM AIHOL.ML.MF_MACHINE_DAY_FEATURES;\n\n-- Train on June to October, keep November to see what the model says now\nCREATE OR REPLACE VIEW AIHOL.ML.MF_FAILURE_TRAINING AS\nSELECT MACHINE_TYPE, CRITICALITY, AGE_YEARS, VIB_7D, TEMP_7D, VIB_DRIFT, TEMP_DRIFT, FAILS_NEXT_7D\n  FROM AIHOL.ML.MF_MACHINE_DAY_FEATURES WHERE READING_DATE < '2026-11-01';\n\nCREATE OR REPLACE SNOWFLAKE.ML.CLASSIFICATION AIHOL.ML.MF_FAILURE_MODEL(\n    INPUT_DATA => SYSTEM$REFERENCE('VIEW', 'AIHOL.ML.MF_FAILURE_TRAINING'),\n    TARGET_COLNAME => 'FAILS_NEXT_7D');\n\nCALL AIHOL.ML.MF_FAILURE_MODEL!SHOW_GLOBAL_EVALUATION_METRICS();\nCALL AIHOL.ML.MF_FAILURE_MODEL!SHOW_FEATURE_IMPORTANCE();\n\n-- Score every machine on the last day of data\nCREATE OR REPLACE TABLE AIHOL.ML.MF_FAILURE_RISK AS\nSELECT MACHINE_ID, MACHINE_TYPE, CRITICALITY, AGE_YEARS, ROUND(VIB_7D, 2) AS VIB_7D, ROUND(VIB_DRIFT, 2) AS VIB_DRIFT,\n       AIHOL.ML.MF_FAILURE_MODEL!PREDICT(INPUT_DATA => OBJECT_CONSTRUCT(*)):probability:\"True\"::FLOAT AS FAILURE_PROBABILITY\n  FROM AIHOL.ML.MF_MACHINE_DAY_FEATURES\n WHERE READING_DATE = '2026-11-30';\n\nSELECT * FROM AIHOL.ML.MF_FAILURE_RISK ORDER BY FAILURE_PROBABILITY DESC LIMIT 10;\nSELECT COUNT_IF(FAILURE_PROBABILITY >= 0.5) AS MACHINES_AT_RISK, COUNT(*) AS MACHINES FROM AIHOL.ML.MF_FAILURE_RISK;\n\n-- the machines it flags: compare with what the inspection reports and the old-machine pattern say\nSELECT IFF(AGE_YEARS >= 12, 'installed 2014 or earlier', 'newer') AS AGE_GROUP, COUNT(*) AS MACHINES,\n       ROUND(AVG(FAILURE_PROBABILITY), 4) AS AVG_PROBABILITY\n  FROM AIHOL.ML.MF_FAILURE_RISK GROUP BY 1;\n"
+  },
+  {
+   "code": "MF-SC1",
+   "title": "Find the suppliers making you late",
+   "persona": "Supply Chain Analyst",
+   "minutes": 30,
+   "prerequisites": "MF-C0",
+   "optional": "",
+   "question": "Which suppliers deliver parts late, and is it getting worse, so procurement can act before a line stops for want of a spare?",
+   "build": [
+    "Semantic view `ANALYTICS.MF_SUPPLY_SV`: purchase orders, late deliveries, on-time rate and spend by supplier, country, ship mode, part category and month",
+    "Answers in plain English from Cortex Analyst, on that one definition of \"late\""
+   ],
+   "steps": [
+    {
+     "title": "Define late once",
+     "body": "",
+     "where": "",
+     "prompt": "Create the semantic view AIHOL.ANALYTICS.MF_SUPPLY_SV over AIHOL.MANUFACTURING: logical tables purchase_orders (MF_PURCHASE_ORDERS, key PO_ID), parts (MF_PARTS, key PART_ID) and suppliers (MF_SUPPLIERS, key SUPPLIER_ID), with purchase_orders joined to parts on PART_ID and to suppliers on SUPPLIER_ID. Dimensions: supplier_name, country, supply_region, ship_mode, supplier_tier, part_category, status, order_month (month of ORDERED_ON). Metrics: orders (count of PO_ID), late_orders (orders with DELIVERED_ON after PROMISED_ON), late_rate (late_orders divided by delivered orders), on_time_rate, average_days_late (for late orders) and spend (sum of ORDER_VALUE_GBP). Leave out the contact and contract columns. Add synonyms such as OTD for on_time_rate. Don't ask which source to use.",
+     "sql": "",
+     "expect": "the semantic view created, with 3 tables, 8 dimensions and 6 metrics",
+     "checkId": "mf_sc1_semantic_view",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it where delays come from",
+     "body": "",
+     "where": "",
+     "prompt": "Using the semantic view AIHOL.ANALYTICS.MF_SUPPLY_SV, what is the late rate and number of orders by ship mode, highest late rate first?",
+     "sql": "",
+     "expect": "Sea about 33% late, against about 9% for Road and Road and ferry",
+     "checkId": "mf_sc1_semantic_query",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find who got worse",
+     "body": "**Tip:** two of the three are not shipping by sea, so the ship-mode answer alone would have missed them.",
+     "where": "",
+     "prompt": "Using AIHOL.ANALYTICS.MF_SUPPLY_SV, which 5 suppliers had the highest late rate on orders placed since August 2026, with country, orders and average days late?",
+     "sql": "",
+     "expect": "Jessamor Castings Ltd (63%), Dunsel Drives Ltd (60%) and Hawtrey Precision Ltd (54%) far ahead of the rest, which are 34% or lower",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Prove it matches the raw data",
+     "body": "**Tip:** open orders have no delivery date yet, so they are left out of the rate. That rule now lives in one place for Analyst, agents and dashboards.",
+     "where": "",
+     "prompt": "Check that MF_SUPPLY_SV's overall late_rate equals the share of delivered orders in AIHOL.MANUFACTURING.MF_PURCHASE_ORDERS with DELIVERED_ON after PROMISED_ON, and show both numbers.",
+     "sql": "",
+     "expect": "both are 16.9%",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "mf",
+   "track": "Supply Chain Analyst",
+   "sqlPath": "industries/mf/modules/mf-sc1_supplier_delays/mf-sc1.sql",
+   "sql": "-- MF-SC1 answer key\nCREATE OR REPLACE SEMANTIC VIEW AIHOL.ANALYTICS.MF_SUPPLY_SV\n  TABLES (\n    purchase_orders AS AIHOL.MANUFACTURING.MF_PURCHASE_ORDERS PRIMARY KEY (PO_ID) WITH SYNONYMS = ('POs', 'orders', 'deliveries') COMMENT = 'One row per purchase order',\n    parts AS AIHOL.MANUFACTURING.MF_PARTS PRIMARY KEY (PART_ID) WITH SYNONYMS = ('spares', 'components') COMMENT = 'One row per part',\n    suppliers AS AIHOL.MANUFACTURING.MF_SUPPLIERS PRIMARY KEY (SUPPLIER_ID) WITH SYNONYMS = ('vendors') COMMENT = 'One row per supplier'\n  )\n  RELATIONSHIPS (\n    po_part AS purchase_orders (PART_ID) REFERENCES parts,\n    po_supplier AS purchase_orders (SUPPLIER_ID) REFERENCES suppliers\n  )\n  FACTS (\n    purchase_orders.order_value AS ORDER_VALUE_GBP,\n    purchase_orders.days_late AS GREATEST(DATEDIFF(day, PROMISED_ON, DELIVERED_ON), 0)\n  )\n  DIMENSIONS (\n    suppliers.supplier_name AS SUPPLIER_NAME, suppliers.country AS COUNTRY, suppliers.supply_region AS SUPPLY_REGION,\n    suppliers.ship_mode AS SHIP_MODE, suppliers.supplier_tier AS SUPPLIER_TIER,\n    parts.part_category AS PART_CATEGORY,\n    purchase_orders.status AS STATUS,\n    purchase_orders.order_month AS DATE_TRUNC('month', ORDERED_ON)\n  )\n  METRICS (\n    purchase_orders.orders AS COUNT(PO_ID),\n    purchase_orders.late_orders AS SUM(IFF(DELIVERED_ON > PROMISED_ON, 1, 0)) WITH SYNONYMS = ('late deliveries'),\n    purchase_orders.late_rate AS SUM(IFF(DELIVERED_ON > PROMISED_ON, 1, 0)) / NULLIF(COUNT(DELIVERED_ON), 0) WITH SYNONYMS = ('late delivery rate', 'share late'),\n    purchase_orders.on_time_rate AS SUM(IFF(DELIVERED_ON <= PROMISED_ON, 1, 0)) / NULLIF(COUNT(DELIVERED_ON), 0) WITH SYNONYMS = ('OTD', 'on-time delivery'),\n    purchase_orders.average_days_late AS AVG(IFF(DELIVERED_ON > PROMISED_ON, DATEDIFF(day, PROMISED_ON, DELIVERED_ON), NULL)),\n    purchase_orders.spend AS SUM(ORDER_VALUE_GBP) WITH SYNONYMS = ('order value', 'purchase spend')\n  )\n  COMMENT = 'Manufacturing supply chain: one definition of late deliveries and supplier spend (MF-SC1)';\n\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.MF_SUPPLY_SV DIMENSIONS suppliers.ship_mode METRICS purchase_orders.orders, purchase_orders.late_rate)\n ORDER BY LATE_RATE DESC;\n\n-- the suppliers that went wrong from August 2026\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.MF_SUPPLY_SV\n         DIMENSIONS suppliers.supplier_name, suppliers.country\n         METRICS purchase_orders.orders, purchase_orders.late_rate, purchase_orders.average_days_late\n         WHERE purchase_orders.order_month >= '2026-08-01')\n ORDER BY LATE_RATE DESC LIMIT 5;\n\n-- prove it matches the raw table\nSELECT COUNT_IF(DELIVERED_ON > PROMISED_ON) / COUNT(DELIVERED_ON) AS RAW_LATE_RATE FROM AIHOL.MANUFACTURING.MF_PURCHASE_ORDERS;\nSELECT * FROM SEMANTIC_VIEW(AIHOL.ANALYTICS.MF_SUPPLY_SV METRICS purchase_orders.late_rate);\n"
+  },
+  {
+   "code": "MF-DA1",
+   "title": "Read what the technicians found",
+   "persona": "Data Analyst",
+   "minutes": 30,
+   "prerequisites": "MF-C0",
+   "optional": "",
+   "question": "What keeps breaking on each type of machine, and which planned services caught a fault before it became a breakdown?",
+   "build": [
+    "Table `ANALYTICS.MF_NOTE_INSIGHTS`: the issue and an early-warning flag for every technician note, written by AI SQL",
+    "A summary per machine type of what goes wrong, in the technicians' own words"
+   ],
+   "steps": [
+    {
+     "title": "Classify every note once",
+     "body": "**Tip:** classify once into a table, then query it as often as you like. Running AI functions again on the same text spends credits again.",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.MF_NOTE_INSIGHTS from all 400 notes in AIHOL.MANUFACTURING.MF_TECHNICIAN_NOTES, with NOTE_ID, MACHINE_ID, WO_TYPE, NOTE_DATE, NOTE_TEXT, ISSUE from AI_CLASSIFY with these labels: bearing wear, overheating, hydraulic leak, belt misalignment, electrical fault, lubrication failure, no fault found, and EARLY_WARNING from AI_FILTER (does the note report a fault or an early warning sign of one?). Don't ask which source to use.",
+     "sql": "",
+     "expect": "400 rows, each with one issue and a TRUE or FALSE early warning",
+     "checkId": "mf_da1_insights",
+     "pasteInto": ""
+    },
+    {
+     "title": "Check AI against the answer key",
+     "body": "**Tip:** this pack's notes were written by AI from known facts, so you can measure accuracy. With your own notes you'd sample and label a few hundred by hand.",
+     "where": "",
+     "prompt": "In AIHOL.ANALYTICS.MF_NOTE_INSIGHTS, compare ISSUE with GENERATED_ISSUE in AIHOL.MANUFACTURING.MF_TECHNICIAN_NOTES (the fault each note was written about). Show the share that match overall and by GENERATED_ISSUE.",
+     "sql": "",
+     "expect": "about 82% match overall; no fault found and hydraulic leak match every time, while electrical faults are often read as overheating and lubrication failures as bearing wear (the symptoms overlap)",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Find the faults caught early",
+     "body": "",
+     "where": "",
+     "prompt": "From AIHOL.ANALYTICS.MF_NOTE_INSIGHTS, count the planned service notes where EARLY_WARNING is TRUE and ISSUE is not no fault found, by ISSUE, highest first.",
+     "sql": "",
+     "expect": "168 of 317 planned services found an early sign of a fault, led by overheating",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Summarise what breaks",
+     "body": "",
+     "where": "",
+     "prompt": "From AIHOL.ANALYTICS.MF_NOTE_INSIGHTS joined to AIHOL.MANUFACTURING.MF_MACHINES, for corrective notes only, show per MACHINE_TYPE the number of breakdowns, the most common ISSUE, and one sentence from AI_AGG summarising what goes wrong and what technicians do about it.",
+     "sql": "",
+     "expect": "6 machine types; conveyors break down most (21), mainly from belt misalignment",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "mf",
+   "track": "Data Analyst",
+   "sqlPath": "industries/mf/modules/mf-da1_technician_notes/mf-da1.sql",
+   "sql": "-- MF-DA1 answer key\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.MF_NOTE_INSIGHTS AS\nSELECT NOTE_ID, MACHINE_ID, WO_TYPE, NOTE_DATE, NOTE_TEXT,\n       AI_CLASSIFY(NOTE_TEXT, ['bearing wear', 'overheating', 'hydraulic leak', 'belt misalignment',\n                               'electrical fault', 'lubrication failure', 'no fault found']):labels[0]::VARCHAR AS ISSUE,\n       AI_FILTER(PROMPT('Does this maintenance note report a fault or an early warning sign of one? {0}', NOTE_TEXT)) AS EARLY_WARNING\n  FROM AIHOL.MANUFACTURING.MF_TECHNICIAN_NOTES;\n\n-- accuracy against the fault each note was written about\nSELECT ROUND(AVG(IFF(i.ISSUE = n.GENERATED_ISSUE, 1, 0)) * 100, 1) AS PCT_MATCH\n  FROM AIHOL.ANALYTICS.MF_NOTE_INSIGHTS i JOIN AIHOL.MANUFACTURING.MF_TECHNICIAN_NOTES n USING (NOTE_ID);\nSELECT n.GENERATED_ISSUE, COUNT(*) AS NOTES, ROUND(AVG(IFF(i.ISSUE = n.GENERATED_ISSUE, 1, 0)) * 100, 1) AS PCT_MATCH\n  FROM AIHOL.ANALYTICS.MF_NOTE_INSIGHTS i JOIN AIHOL.MANUFACTURING.MF_TECHNICIAN_NOTES n USING (NOTE_ID)\n GROUP BY 1 ORDER BY 2 DESC;\n\n-- early warnings caught in planned services: problems found before they became breakdowns\nSELECT ISSUE, COUNT(*) AS PLANNED_SERVICE_WARNINGS\n  FROM AIHOL.ANALYTICS.MF_NOTE_INSIGHTS\n WHERE WO_TYPE = 'Planned service' AND EARLY_WARNING AND ISSUE <> 'no fault found'\n GROUP BY 1 ORDER BY 2 DESC;\n\n-- what goes wrong by machine type, in the technicians' own words\nSELECT m.MACHINE_TYPE, COUNT(*) AS BREAKDOWNS, MODE(i.ISSUE) AS MAIN_ISSUE,\n       AI_AGG(i.NOTE_TEXT, 'In one sentence, what goes wrong with these machines and what do technicians do about it?') AS SUMMARY\n  FROM AIHOL.ANALYTICS.MF_NOTE_INSIGHTS i JOIN AIHOL.MANUFACTURING.MF_MACHINES m USING (MACHINE_ID)\n WHERE i.WO_TYPE = 'Corrective'\n GROUP BY 1 ORDER BY 2 DESC;\n"
+  },
+  {
+   "code": "MF-AI1",
+   "title": "Build a plant assistant that reads inspection reports",
+   "persona": "AI Builder",
+   "minutes": 40,
+   "prerequisites": "MF-SC1 (the semantic view `ANALYTICS.MF_SUPPLY_SV`), or Fast-forward `mf_supply_sv`",
+   "optional": "",
+   "question": "Can a plant manager ask about late suppliers, or check how one machine is doing, without waiting for the data team?",
+   "build": [
+    "Table `ANALYTICS.MF_INSPECTION_FIELDS`: machine, condition rating and vibration read from 100 inspection report PDFs with AI_EXTRACT",
+    "Function `AGENTS.MF_MACHINE_LOOKUP`: one machine with its recent readings, failures and inspection rating",
+    "Agent `AGENTS.MF_PLANT_ASSISTANT`: supplier questions through `MF_SUPPLY_SV`, single machines through the lookup"
+   ],
+   "steps": [
+    {
+     "title": "Start from the supply chain semantic view",
+     "body": "If you did MF-SC1, skip this step.\n1. At the top of this page, press **Fast-forward**.\n2. Choose **Supply chain semantic view**, then **Run**.\n**Tip:** Fast-forward builds MF-SC1's semantic view in your own database, so you can start here.",
+     "where": "",
+     "prompt": "",
+     "sql": "",
+     "expect": "**Completed with Fast-forward** on this page",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Read the inspection reports",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.ANALYTICS.MF_INSPECTION_FIELDS with one row per PDF on stage @AIHOL.MANUFACTURING.MF_INSPECTIONS (use DIRECTORY): FILE_NAME (the relative path) and FIELDS from AI_EXTRACT with TO_FILE, pulling the machine ID, the condition rating, and the average vibration in mm/s as a number. Then join to AIHOL.MANUFACTURING.MF_INSPECTION_KEY on FILE_NAME and show how many extracted machine IDs and ratings match.",
+     "sql": "",
+     "expect": "100 reports read; all 100 machine IDs and ratings match",
+     "checkId": "mf_ai1_inspections",
+     "pasteInto": ""
+    },
+    {
+     "title": "Give the agent a machine lookup",
+     "body": "",
+     "where": "",
+     "prompt": "Create the function AIHOL.AGENTS.MF_MACHINE_LOOKUP(ASSET_ID VARCHAR) returning VARIANT (name the argument ASSET_ID, so it doesn't clash with the MACHINE_ID column): one machine from AIHOL.MANUFACTURING.MF_MACHINES with its type, installed year, criticality, line and plant name, average vibration and temperature from MF_SENSOR_READINGS since 24 November 2026, its number of failures in MF_FAILURES, and the rating from AIHOL.ANALYTICS.MF_INSPECTION_FIELDS (via MF_INSPECTION_KEY), or an error object when there's no such machine. Test it on MC0052.",
+     "sql": "",
+     "expect": "a JSON object for MC0052: a conveyor at Harrowgate Works, vibration 4.67 mm/s, rating **Action required**",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Build the plant assistant",
+     "body": "",
+     "where": "",
+     "prompt": "Create the Cortex Agent AIHOL.AGENTS.MF_PLANT_ASSISTANT with two tools: SupplyChain, a Cortex Analyst tool on the semantic view AIHOL.ANALYTICS.MF_SUPPLY_SV, and MachineLookup, the function AIHOL.AGENTS.MF_MACHINE_LOOKUP (input asset_id), both on warehouse AIHOL_WH. Instructions: answer briefly, rates as percentages and money in pounds, use SupplyChain for supplier and delivery questions and MachineLookup when given a machine ID starting MC.",
+     "sql": "",
+     "expect": "the agent created",
+     "checkId": "mf_ai1_agent",
+     "pasteInto": ""
+    },
+    {
+     "title": "Ask it",
+     "body": "1. Ask: \"Which three suppliers had the worst late delivery rate on orders placed since August 2026?\"\n2. Ask: \"How is machine MC0052 running, and what did its last inspection say?\"\n**Important:** the agent answers from the semantic view's definitions, so its late rates match MF-SC1.",
+     "where": "**AI & ML** > **Agents** > **MF_PLANT_ASSISTANT** > **Preview**",
+     "prompt": "",
+     "sql": "",
+     "expect": "Jessamor Castings, Dunsel Drives and Hawtrey Precision at 63%, 60% and 54% late, then MC0052 with its readings and the rating **Action required**",
+     "checkId": "",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "mf",
+   "track": "AI Builder",
+   "sqlPath": "industries/mf/modules/mf-ai1_plant_assistant/mf-ai1.sql",
+   "sql": "-- MF-AI1 answer key\n-- 1. Read the inspection report PDFs into a table, once (AI on documents)\nCREATE OR REPLACE TABLE AIHOL.ANALYTICS.MF_INSPECTION_FIELDS AS\nSELECT RELATIVE_PATH AS FILE_NAME,\n       AI_EXTRACT(TO_FILE('@AIHOL.MANUFACTURING.MF_INSPECTIONS', RELATIVE_PATH),\n                  {'machine': 'machine ID, e.g. MC0001', 'rating': 'condition rating',\n                   'vibration': 'average vibration in mm/s, number only'}) AS FIELDS\n  FROM DIRECTORY(@AIHOL.MANUFACTURING.MF_INSPECTIONS);\n\n-- compare with the answer key the reports were drawn from\nSELECT COUNT(*) AS REPORTS,\n       COUNT_IF(f.FIELDS:response:machine::VARCHAR = k.MACHINE_ID) AS MACHINE_MATCHES,\n       COUNT_IF(f.FIELDS:response:rating::VARCHAR = k.CONDITION_RATING) AS RATING_MATCHES\n  FROM AIHOL.ANALYTICS.MF_INSPECTION_FIELDS f\n  JOIN AIHOL.MANUFACTURING.MF_INSPECTION_KEY k USING (FILE_NAME);\n\n-- 2. A tool that looks up one machine: where it is, how it is running, its failures and its inspection\nCREATE OR REPLACE FUNCTION AIHOL.AGENTS.MF_MACHINE_LOOKUP(ASSET_ID VARCHAR)\nRETURNS VARIANT\nCOMMENT = 'Agent tool: one machine with its line, plant, last 7 days of sensor readings, failures and inspection rating'\nAS\n$$\n    SELECT COALESCE(ARRAY_AGG(OBJECT_CONSTRUCT(\n               'machine_id', m.MACHINE_ID, 'machine_type', m.MACHINE_TYPE, 'installed_year', m.INSTALLED_YEAR,\n               'criticality', m.CRITICALITY, 'line', l.LINE_NAME, 'plant', p.PLANT_NAME,\n               'vibration_7d_mm_s', (SELECT ROUND(AVG(s.VIBRATION_MM_S), 2) FROM AIHOL.MANUFACTURING.MF_SENSOR_READINGS s\n                                      WHERE s.MACHINE_ID = m.MACHINE_ID AND s.READING_DATE >= '2026-11-24'),\n               'temperature_7d_c', (SELECT ROUND(AVG(s.TEMPERATURE_C), 1) FROM AIHOL.MANUFACTURING.MF_SENSOR_READINGS s\n                                     WHERE s.MACHINE_ID = m.MACHINE_ID AND s.READING_DATE >= '2026-11-24'),\n               'failures', (SELECT COUNT(*) FROM AIHOL.MANUFACTURING.MF_FAILURES f WHERE f.MACHINE_ID = m.MACHINE_ID),\n               'inspection_rating_read_by_ai', i.FIELDS:response:rating))[0],\n             OBJECT_CONSTRUCT('error', 'No machine with ID ' || ASSET_ID))\n      FROM AIHOL.MANUFACTURING.MF_MACHINES m\n      JOIN AIHOL.MANUFACTURING.MF_LINES l ON l.LINE_ID = m.LINE_ID\n      JOIN AIHOL.MANUFACTURING.MF_PLANTS p ON p.PLANT_ID = l.PLANT_ID\n      LEFT JOIN AIHOL.MANUFACTURING.MF_INSPECTION_KEY k ON k.MACHINE_ID = m.MACHINE_ID\n      LEFT JOIN AIHOL.ANALYTICS.MF_INSPECTION_FIELDS i ON i.FILE_NAME = k.FILE_NAME\n     WHERE m.MACHINE_ID = ASSET_ID\n$$;\n\nSELECT AIHOL.AGENTS.MF_MACHINE_LOOKUP('MC0052') AS MACHINE, AIHOL.AGENTS.MF_MACHINE_LOOKUP('MC9999') AS MISSING;\n\n-- 3. The agent: supplier questions through the semantic view, single machines through the tool\nCREATE OR REPLACE AGENT AIHOL.AGENTS.MF_PLANT_ASSISTANT\n  COMMENT = 'Agentic HOL - manufacturing plant assistant (MF-AI1)'\n  PROFILE = '{\"display_name\": \"Plant Assistant\", \"color\": \"orange\"}'\n  FROM SPECIFICATION\n  $$\n  models:\n    orchestration: auto\n  instructions:\n    response: >\n      You help plant and supply chain managers. Be brief, give rates as percentages and money in pounds,\n      and say which supplier, country or month a figure is for.\n    orchestration: >\n      For purchase orders, late deliveries, on-time rate, days late or spend by supplier, country, region,\n      ship mode, tier, part category or month, use SupplyChain.\n      If the user gives a machine ID (MC followed by digits), call MachineLookup.\n  tools:\n    - tool_spec:\n        type: cortex_analyst_text_to_sql\n        name: SupplyChain\n        description: Purchase orders, late deliveries, late rate, on-time rate, average days late and spend by supplier, country, supply region, ship mode, supplier tier, part category and month.\n    - tool_spec:\n        type: generic\n        name: MachineLookup\n        description: Returns one machine by ID with its line, plant, last 7 days of vibration and temperature, failure count and the condition rating read from its inspection report.\n        input_schema:\n          type: object\n          properties:\n            asset_id:\n              type: string\n              description: The machine ID, e.g. MC0052\n          required: [asset_id]\n  tool_resources:\n    SupplyChain:\n      semantic_view: AIHOL.ANALYTICS.MF_SUPPLY_SV\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n    MachineLookup:\n      type: function\n      identifier: AIHOL.AGENTS.MF_MACHINE_LOOKUP\n      execution_environment:\n        type: warehouse\n        warehouse: AIHOL_WH\n  $$;\n"
+  },
+  {
+   "code": "MF-GOV1",
+   "title": "Protect supplier commercial data",
+   "persona": "Governance",
+   "minutes": 25,
+   "prerequisites": "MF-C0",
+   "optional": "",
+   "question": "Can analysts study supplier performance without seeing contract values or supplier contacts, and can suppliers under NDA stay out of sight altogether?",
+   "build": [
+    "Table `GOVERNANCE.MF_SUPPLIERS`: your governed copy of the suppliers",
+    "Masking policies `GOVERNANCE.MF_MASK_CONTACT` on contact name, email and phone, and `GOVERNANCE.MF_MASK_CONTRACT` on the contract value",
+    "Row access policy `GOVERNANCE.MF_HIDE_NDA`: suppliers under NDA are visible to the admin role only"
+   ],
+   "steps": [
+    {
+     "title": "Take a governed copy",
+     "body": "",
+     "where": "",
+     "prompt": "Create the table AIHOL.GOVERNANCE.MF_SUPPLIERS as a copy of AIHOL.MANUFACTURING.MF_SUPPLIERS, and tell me which columns hold personal or commercially sensitive data.",
+     "sql": "",
+     "expect": "40 rows; CONTACT_NAME, CONTACT_EMAIL and CONTACT_PHONE flagged as personal data, ANNUAL_CONTRACT_GBP and PAYMENT_TERMS_DAYS as commercial",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Mask contacts and contract values",
+     "body": "",
+     "where": "",
+     "prompt": "Create the masking policy AIHOL.GOVERNANCE.MF_MASK_CONTACT for strings that shows the value only when the role AIHOL_ADMIN is in the session and '*** masked ***' otherwise, and apply it to CONTACT_NAME, CONTACT_EMAIL and CONTACT_PHONE on AIHOL.GOVERNANCE.MF_SUPPLIERS. Then create AIHOL.GOVERNANCE.MF_MASK_CONTRACT for numbers that returns NULL outside AIHOL_ADMIN, and apply it to ANNUAL_CONTRACT_GBP.",
+     "sql": "",
+     "expect": "both policies created and set on four columns",
+     "checkId": "",
+     "pasteInto": ""
+    },
+    {
+     "title": "Keep NDA suppliers out of sight",
+     "body": "**Important:** the policies travel with the table: Analyst, agents and dashboards built on it inherit them.",
+     "where": "",
+     "prompt": "Create the row access policy AIHOL.GOVERNANCE.MF_HIDE_NDA on a BOOLEAN that lets AIHOL_ADMIN see every row and any other role only rows where it's FALSE, and add it to AIHOL.GOVERNANCE.MF_SUPPLIERS on UNDER_NDA. Then, with secondary roles off, switch to the role AIHOL_RESTRICTED and count the rows and show 5 suppliers with their contacts and contract value.",
+     "sql": "",
+     "expect": "as AIHOL_RESTRICTED, 27 of the 40 suppliers, every contact masked and every contract value empty",
+     "checkId": "mf_gov1_policies",
+     "pasteInto": ""
+    }
+   ],
+   "check": "",
+   "note": "",
+   "kind": "vignette",
+   "industry": "mf",
+   "track": "Governance",
+   "sqlPath": "industries/mf/modules/mf-gov1_protect_suppliers/mf-gov1.sql",
+   "sql": "-- MF-GOV1 answer key: a governed copy of the suppliers table with contacts and contract values\n-- masked by role, and suppliers under NDA hidden from everyone but the admin role\nCREATE OR REPLACE TABLE AIHOL.GOVERNANCE.MF_SUPPLIERS AS SELECT * FROM AIHOL.MANUFACTURING.MF_SUPPLIERS;\n\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.MF_MASK_CONTACT AS (val STRING) RETURNS STRING ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE '*** masked ***' END;\nCREATE OR REPLACE MASKING POLICY AIHOL.GOVERNANCE.MF_MASK_CONTRACT AS (val NUMBER) RETURNS NUMBER ->\n    CASE WHEN IS_ROLE_IN_SESSION('AIHOL_ADMIN') THEN val ELSE NULL END;\nALTER TABLE AIHOL.GOVERNANCE.MF_SUPPLIERS MODIFY\n    COLUMN CONTACT_NAME SET MASKING POLICY AIHOL.GOVERNANCE.MF_MASK_CONTACT,\n    COLUMN CONTACT_EMAIL SET MASKING POLICY AIHOL.GOVERNANCE.MF_MASK_CONTACT,\n    COLUMN CONTACT_PHONE SET MASKING POLICY AIHOL.GOVERNANCE.MF_MASK_CONTACT,\n    COLUMN ANNUAL_CONTRACT_GBP SET MASKING POLICY AIHOL.GOVERNANCE.MF_MASK_CONTRACT;\n\n-- suppliers under NDA are visible to the admin role only\nCREATE OR REPLACE ROW ACCESS POLICY AIHOL.GOVERNANCE.MF_HIDE_NDA AS (under_nda BOOLEAN) RETURNS BOOLEAN ->\n    IS_ROLE_IN_SESSION('AIHOL_ADMIN') OR NOT under_nda;\nALTER TABLE AIHOL.GOVERNANCE.MF_SUPPLIERS ADD ROW ACCESS POLICY AIHOL.GOVERNANCE.MF_HIDE_NDA ON (UNDER_NDA);\n\nSELECT COUNT(*) AS ADMIN_SEES FROM AIHOL.GOVERNANCE.MF_SUPPLIERS;\n\n-- what the restricted role sees\nUSE SECONDARY ROLES NONE;\nUSE ROLE AIHOL_RESTRICTED;\nSELECT COUNT(*) AS RESTRICTED_SEES FROM AIHOL.GOVERNANCE.MF_SUPPLIERS;\nSELECT SUPPLIER_NAME, CONTACT_NAME, CONTACT_EMAIL, CONTACT_PHONE, ANNUAL_CONTRACT_GBP FROM AIHOL.GOVERNANCE.MF_SUPPLIERS LIMIT 5;\n"
+  }
+ ],
+ "catchups": [
+  {
+   "name": "mf supply sv",
+   "industry": "mf",
+   "sqlPath": "industries/mf/catchup/mf_supply_sv.sql",
+   "sql": "-- =====================================================\n-- MANUFACTURING PACK - CATCH-UP SCRIPT\n-- SUPPLY CHAIN SEMANTIC VIEW (what MF-SC1 builds)\n-- Run by the Fast-forward button when an attendee skipped MF-SC1 and needs MF_SUPPLY_SV (MF-AI1).\n-- Safe to re-run. Keep in step with modules/mf-sc1_supplier_delays/mf-sc1.sql.\n-- =====================================================\nUSE ROLE {{ LAB_ROLE }};\nUSE SECONDARY ROLES NONE;   -- see exactly what an attendee sees\nUSE WAREHOUSE AIHOL_WH;\nUSE SCHEMA {{ LAB_DB }}.ANALYTICS;\n\nCALL AIHOL.LAB.CATCHUP_STEP(1, 1, 'Building the supply chain semantic view');\nCREATE OR REPLACE SEMANTIC VIEW {{ LAB_DB }}.ANALYTICS.MF_SUPPLY_SV\n  TABLES (\n    purchase_orders AS AIHOL.MANUFACTURING.MF_PURCHASE_ORDERS PRIMARY KEY (PO_ID) WITH SYNONYMS = ('POs', 'orders', 'deliveries') COMMENT = 'One row per purchase order',\n    parts AS AIHOL.MANUFACTURING.MF_PARTS PRIMARY KEY (PART_ID) WITH SYNONYMS = ('spares', 'components') COMMENT = 'One row per part',\n    suppliers AS AIHOL.MANUFACTURING.MF_SUPPLIERS PRIMARY KEY (SUPPLIER_ID) WITH SYNONYMS = ('vendors') COMMENT = 'One row per supplier'\n  )\n  RELATIONSHIPS (\n    po_part AS purchase_orders (PART_ID) REFERENCES parts,\n    po_supplier AS purchase_orders (SUPPLIER_ID) REFERENCES suppliers\n  )\n  FACTS (\n    purchase_orders.order_value AS ORDER_VALUE_GBP,\n    purchase_orders.days_late AS GREATEST(DATEDIFF(day, PROMISED_ON, DELIVERED_ON), 0)\n  )\n  DIMENSIONS (\n    suppliers.supplier_name AS SUPPLIER_NAME, suppliers.country AS COUNTRY, suppliers.supply_region AS SUPPLY_REGION,\n    suppliers.ship_mode AS SHIP_MODE, suppliers.supplier_tier AS SUPPLIER_TIER,\n    parts.part_category AS PART_CATEGORY,\n    purchase_orders.status AS STATUS,\n    purchase_orders.order_month AS DATE_TRUNC('month', ORDERED_ON)\n  )\n  METRICS (\n    purchase_orders.orders AS COUNT(PO_ID),\n    purchase_orders.late_orders AS SUM(IFF(DELIVERED_ON > PROMISED_ON, 1, 0)) WITH SYNONYMS = ('late deliveries'),\n    purchase_orders.late_rate AS SUM(IFF(DELIVERED_ON > PROMISED_ON, 1, 0)) / NULLIF(COUNT(DELIVERED_ON), 0) WITH SYNONYMS = ('late delivery rate', 'share late'),\n    purchase_orders.on_time_rate AS SUM(IFF(DELIVERED_ON <= PROMISED_ON, 1, 0)) / NULLIF(COUNT(DELIVERED_ON), 0) WITH SYNONYMS = ('OTD', 'on-time delivery'),\n    purchase_orders.average_days_late AS AVG(IFF(DELIVERED_ON > PROMISED_ON, DATEDIFF(day, PROMISED_ON, DELIVERED_ON), NULL)),\n    purchase_orders.spend AS SUM(ORDER_VALUE_GBP) WITH SYNONYMS = ('order value', 'purchase spend')\n  )\n  COMMENT = 'Manufacturing supply chain: one definition of late deliveries and supplier spend (MF-SC1)';\n",
+   "id": "mf_supply_sv",
+   "label": "Supply chain semantic view",
+   "detail": "MF_SUPPLY_SV, the semantic view MF-SC1 builds (a few seconds)",
+   "modules": [
+    "MF-SC1"
+   ]
+  }
+ ],
+ "checks": {
+  "MF-RE1": [
+   {
+    "id": "mf_re1_features",
+    "label": "Machine-day features built, with failures labelled",
+    "sql": "SELECT COUNT(*) >= 40000 AND COUNT_IF(FAILS_NEXT_7D) > 0 AS OK, COUNT(*) || ' machine-days, ' || COUNT_IF(FAILS_NEXT_7D) || ' before a failure' AS DETAIL\n            FROM AIHOL.ML.MF_MACHINE_DAY_FEATURES",
+    "hint": "Paste the features prompt; FAILS_NEXT_7D is TRUE when the machine fails on the reading day or within the 7 days after."
+   },
+   {
+    "id": "mf_re1_scored",
+    "label": "Every machine has a failure probability",
+    "sql": "SELECT COUNT(*) >= 300 AND COUNT(FAILURE_PROBABILITY) = COUNT(*) AS OK,\n                   COUNT(*) || ' machines scored, ' || COUNT_IF(FAILURE_PROBABILITY >= 0.5) || ' at risk' AS DETAIL\n            FROM AIHOL.ML.MF_FAILURE_RISK",
+    "hint": "Train MF_FAILURE_MODEL, then paste the scoring prompt for 30 November 2026."
+   }
+  ],
+  "MF-SC1": [
+   {
+    "id": "mf_sc1_semantic_view",
+    "label": "Semantic view MF_SUPPLY_SV created",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'MF_SUPPLY_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'MF_SUPPLY_SV found', 'MF_SUPPLY_SV not found') AS DETAIL FROM $1",
+    "hint": "Paste the semantic view prompt; keep the name MF_SUPPLY_SV in AIHOL.ANALYTICS."
+   },
+   {
+    "id": "mf_sc1_semantic_query",
+    "label": "MF_SUPPLY_SV answers late rate by ship mode",
+    "sql": "SELECT COUNT(*) >= 3 AND MAX(LATE_RATE) > 0 AS OK, COUNT(*) || ' ship modes returned' AS DETAIL FROM SEMANTIC_VIEW(\n              AIHOL.ANALYTICS.MF_SUPPLY_SV DIMENSIONS suppliers.ship_mode METRICS purchase_orders.late_rate)",
+    "hint": "Keep the logical names from the prompt: table suppliers with dimension ship_mode, table purchase_orders with metric late_rate."
+   }
+  ],
+  "MF-AI1": [
+   {
+    "id": "mf_ai1_inspections",
+    "label": "Inspection reports read into MF_INSPECTION_FIELDS",
+    "sql": "SELECT COUNT(*) >= 100 AS OK, COUNT(*) || ' rows' AS DETAIL FROM AIHOL.ANALYTICS.MF_INSPECTION_FIELDS",
+    "hint": "Paste the inspection prompt: one row per PDF on @AIHOL.MANUFACTURING.MF_INSPECTIONS."
+   },
+   {
+    "id": "mf_ai1_agent",
+    "label": "Agent MF_PLANT_ASSISTANT created",
+    "sql": "SHOW AGENTS LIKE 'MF_PLANT_ASSISTANT' IN SCHEMA AIHOL.AGENTS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'MF_PLANT_ASSISTANT found', 'MF_PLANT_ASSISTANT not found') AS DETAIL FROM $1",
+    "hint": "Finish MF-SC1 (the semantic view), then paste the agent prompt."
+   }
+  ],
+  "MF-DA1": [
+   {
+    "id": "mf_da1_insights",
+    "label": "Every technician note classified in MF_NOTE_INSIGHTS",
+    "sql": "SELECT COUNT(*) >= 400 AND COUNT(ISSUE) >= 400 AS OK, COUNT(*) || ' notes, ' || COUNT(DISTINCT ISSUE) || ' issues' AS DETAIL\n            FROM AIHOL.ANALYTICS.MF_NOTE_INSIGHTS",
+    "hint": "Paste the classification prompt: the table needs an ISSUE and EARLY_WARNING for all 400 notes."
+   }
+  ],
+  "MF-GOV1": [
+   {
+    "id": "mf_gov1_policies",
+    "label": "Masking and row access policies protect MF_SUPPLIERS",
+    "sql": "SELECT COUNT_IF(POLICY_KIND = 'MASKING_POLICY') >= 3 AND COUNT_IF(POLICY_KIND = 'ROW_ACCESS_POLICY') > 0 AS OK,\n                   COALESCE(LISTAGG(DISTINCT POLICY_NAME, ', '), 'no policies') AS DETAIL\n            FROM TABLE(AIHOL.INFORMATION_SCHEMA.POLICY_REFERENCES(REF_ENTITY_NAME => 'AIHOL.GOVERNANCE.MF_SUPPLIERS', REF_ENTITY_DOMAIN => 'TABLE'))",
+    "hint": "Paste the masking prompt (contact name, email, phone and contract value) and the NDA prompt."
+   }
+  ]
+ },
+ "prereqs": {
+  "MF-AI1": [
+   {
+    "id": "mf_ai1_needs_sv",
+    "label": "MF-SC1's semantic view MF_SUPPLY_SV exists",
+    "sql": "SHOW SEMANTIC VIEWS LIKE 'MF_SUPPLY_SV' IN SCHEMA AIHOL.ANALYTICS ->> SELECT COUNT(*) > 0 AS OK, IFF(COUNT(*) > 0, 'MF_SUPPLY_SV found', 'MF_SUPPLY_SV not found') AS DETAIL FROM $1",
+    "hint": "Finish MF-SC1 first, or press Fast-forward to build it."
+   }
+  ]
+ },
+ "useCases": [
+  {
+   "id": "mf-planned-not-broken",
+   "title": "Fix machines in a planned stop, not a breakdown",
+   "business": "Plant operations",
+   "question": "Which machines will fail in the next week, and what do the technicians' notes say keeps breaking?",
+   "outcome": "A failure probability for every machine from its sensor drift, and every technician note classified so recurring faults and early warnings are visible.",
+   "roles": [
+    "Reliability Engineer",
+    "Data Analyst"
+   ],
+   "steps": [
+    {
+     "code": "MF-C0",
+     "why": "See machines, sensors, failures and what downtime costs each plant."
+    },
+    {
+     "code": "MF-RE1",
+     "why": "Build features, train a classification model and score every machine."
+    },
+    {
+     "code": "MF-DA1",
+     "why": "Classify technician notes with AI SQL and find faults caught early."
+    }
+   ],
+   "demo": {
+    "stop": "sensor-drift"
+   },
+   "addedOn": "2026-12-07",
+   "industry": "mf"
+  },
+  {
+   "id": "mf-late-suppliers",
+   "title": "Act on the suppliers making you late",
+   "business": "Supply chain",
+   "question": "Which suppliers deliver late, is it getting worse, and can analysts see that without seeing contract terms?",
+   "outcome": "One definition of late delivery in a semantic view, the suppliers that collapsed since August named, and supplier commercial data masked by role.",
+   "roles": [
+    "Supply Chain Analyst",
+    "Governance"
+   ],
+   "steps": [
+    {
+     "code": "MF-SC1",
+     "why": "Define late deliveries and spend once in a semantic view."
+    },
+    {
+     "code": "MF-GOV1",
+     "why": "Mask contacts and contract values and hide NDA suppliers."
+    }
+   ],
+   "demo": {
+    "stop": "supplier-collapse"
+   },
+   "addedOn": "2026-12-07",
+   "industry": "mf"
+  },
+  {
+   "id": "mf-plant-assistant",
+   "title": "Answers for plant managers in plain English",
+   "business": "Every business",
+   "question": "Can a plant manager ask about late suppliers or one machine's condition without raising a ticket?",
+   "outcome": "A plant assistant agent that answers supplier questions from the semantic view and checks a machine's readings and inspection report.",
+   "roles": [
+    "Supply Chain Analyst",
+    "AI Builder"
+   ],
+   "steps": [
+    {
+     "code": "MF-SC1",
+     "why": "Define late deliveries once in a semantic view."
+    },
+    {
+     "code": "MF-AI1",
+     "why": "Read inspection PDFs with AI and build an agent on the semantic view."
+    }
+   ],
+   "addedOn": "2026-12-07",
+   "industry": "mf"
+  }
+ ],
+ "architecture": {
+  "lanes": [
+   {
+    "lane": "Sources",
+    "icon": "Download",
+    "summary": "Generated at install, never shipped as files",
+    "items": [
+     {
+      "name": "Machines and sensors",
+      "detail": "300 machines, 54,000 daily readings, failures",
+      "modules": [
+       "MF-C0",
+       "MF-RE1"
+      ]
+     },
+     {
+      "name": "Suppliers and orders",
+      "detail": "40 suppliers, 600 parts, 30,000 purchase orders",
+      "modules": [
+       "MF-C0",
+       "MF-SC1"
+      ]
+     },
+     {
+      "name": "Notes and inspections",
+      "detail": "AI-written technician notes, inspection report PDFs",
+      "modules": [
+       "MF-DA1",
+       "MF-AI1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Understand",
+    "icon": "Sparkles",
+    "summary": "AI SQL on text and documents",
+    "items": [
+     {
+      "name": "Note insights",
+      "detail": "issue and early warning per technician note",
+      "modules": [
+       "MF-DA1"
+      ]
+     },
+     {
+      "name": "Inspection fields",
+      "detail": "machine, rating and vibration read from PDFs",
+      "modules": [
+       "MF-AI1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Serve",
+    "icon": "BarChart3",
+    "summary": "One definition of late",
+    "items": [
+     {
+      "name": "Supply chain semantic view",
+      "detail": "late rate, on-time rate and spend by supplier",
+      "modules": [
+       "MF-SC1"
+      ]
+     },
+     {
+      "name": "Failure risk",
+      "detail": "a model scores which machines fail next week",
+      "modules": [
+       "MF-RE1"
+      ]
+     }
+    ]
+   },
+   {
+    "lane": "Act",
+    "icon": "Bot",
+    "summary": "Answers for plant and procurement teams",
+    "items": [
+     {
+      "name": "Plant assistant agent",
+      "detail": "supplier questions and machine checks in plain English",
+      "modules": [
+       "MF-AI1"
+      ]
+     }
+    ]
+   }
+  ],
+  "governance": {
+   "name": "Supplier data protected by role",
+   "icon": "ShieldCheck",
+   "detail": "contacts and contract values masked, NDA suppliers hidden",
+   "modules": [
+    "MF-GOV1"
+   ]
+  },
+  "intro": "Machines, sensors, failures, suppliers and purchase orders are generated in the account at install, then every persona works from one governed copy: reliability, supply chain, analysts, AI builders and governance.",
+  "points": [
+   {
+    "title": "One record of the machine",
+    "body": "Sensor readings, failures, work orders, technician notes and inspection reports all join on the machine ID, so reliability and maintenance see the same asset."
+   },
+   {
+    "title": "Predict the breakdown, plan the stop",
+    "body": "A model trained in SQL spots the vibration and temperature drift a week before a failure, while a stop can still be planned."
+   },
+   {
+    "title": "Unstructured data is just more data",
+    "body": "Technician notes and inspection PDFs sit beside the tables and are read with AI SQL, not exported to another tool."
+   },
+   {
+    "title": "The semantic view is the shared language",
+    "body": "Late deliveries and on-time rate are defined once and reused by Analyst, agents and dashboards."
+   },
+   {
+    "title": "Commercial data is protected where it lives",
+    "body": "Contract values and supplier contacts are masked by role, and NDA suppliers are hidden, on the same table everyone queries."
+   }
+  ]
+ },
+ "pathways": {
+  "Reliability Engineer": {
+   "blurb": "Find the machines that will break down next week from their vibration and temperature drift, so the fix happens in a planned stop.",
+   "modules": [
+    "MF-C0",
+    "MF-RE1"
+   ]
+  },
+  "Supply Chain Analyst": {
+   "blurb": "Define late deliveries once and find the suppliers that are getting worse, before a line waits for a spare.",
+   "modules": [
+    "MF-C0",
+    "MF-SC1"
+   ]
+  },
+  "Data Analyst": {
+   "blurb": "Turn technician notes into ranked faults with AI SQL, and see which planned services caught a problem early.",
+   "modules": [
+    "MF-C0",
+    "MF-DA1"
+   ]
+  },
+  "AI Builder": {
+   "blurb": "Build a plant assistant that answers supplier questions and reads inspection reports, on the same governed data.",
+   "modules": [
+    "MF-C0",
+    "MF-SC1",
+    "MF-AI1"
+   ]
+  },
+  "Governance": {
+   "blurb": "Let analysts study suppliers without seeing contract values or contacts, and keep NDA suppliers out of sight.",
+   "modules": [
+    "MF-C0",
+    "MF-GOV1"
+   ]
+  }
+ }
+}
